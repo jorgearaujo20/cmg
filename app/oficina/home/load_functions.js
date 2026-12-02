@@ -1,0 +1,3 @@
+function loadAssessment(id,tipo){
+    
+}

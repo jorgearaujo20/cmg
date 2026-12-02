@@ -1,0 +1,4 @@
+Coloque aqui o dump do banco (.sql ou .sql.gz).
+Ele é importado automaticamente SOMENTE na primeira vez que o volume do banco é criado.
+Para reimportar do zero:  docker compose down -v && docker compose up -d
+Ou importe pelo phpMyAdmin: http://localhost:8086

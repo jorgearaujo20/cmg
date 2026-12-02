@@ -1,0 +1,12 @@
+/* app/oficina/sinistro/sinistro.css */
+.custom-swal-group {
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.custom-swal-group label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+}

@@ -1,0 +1,56 @@
+# Ambiente local estilo XAMPP: Apache + PHP 8.2 / MariaDB / phpMyAdmin
+#   App:        http://localhost:8085
+#   phpMyAdmin: http://localhost:8086   (usuário root / senha root)
+#   MariaDB:    127.0.0.1:3309 (fora do Docker)
+services:
+  web:
+    build: ./docker/php
+    container_name: cmg_web
+    ports:
+      - "${WEB_PORT:-8085}:80"
+    volumes:
+      - ./:/var/www/html
+    # Configuracao do app (banco, http/https, debug) fica no .env da raiz
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10.11
+    container_name: cmg_db
+    ports:
+      - "${DB_PORT_HOST:-3309}:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      # Mesmo banco/usuário/senha do config/config.php
+      MARIADB_DATABASE: bd_cmg
+      MARIADB_USER: cmg_admin
+      MARIADB_PASSWORD: "123456"
+      TZ: America/Sao_Paulo
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/cmg.cnf:ro
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: cmg_phpmyadmin
+    ports:
+      - "${PMA_PORT_HOST:-8086}:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root
+      UPLOAD_LIMIT: 500M
+      MEMORY_LIMIT: 1024M
+      MAX_EXECUTION_TIME: 0
+    volumes:
+      - ./docker/phpmyadmin/uploads.ini:/usr/local/etc/php/conf.d/zz-uploads.ini:ro
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  db_data:

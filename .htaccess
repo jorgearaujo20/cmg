@@ -1,0 +1,19 @@
+# 1. Impede que qualquer pessoa veja a lista de arquivos das suas pastas
+Options -Indexes
+
+# 2. Protege especificamente os arquivos de configuração e logs
+# Isso garante que ninguém consiga ler suas senhas do banco
+<FilesMatch "^(config\.php|connect\.php|.*\.log|.*\.ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Bloqueia o .env (contém a senha do banco) e outros arquivos ocultos
+<FilesMatch "^\.(env|git)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# 3. Impede acesso a pastas de sistema sensíveis (se existirem)
+RewriteEngine On
+RewriteRule ^(config|logs|vendor)/ - [F,L]

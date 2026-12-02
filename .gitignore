@@ -1,0 +1,57 @@
+# ==============================================
+# Configuração local / segredos
+# ==============================================
+# Contém senha do banco: cada ambiente tem o seu (use .env.example como modelo)
+.env
+.env.*
+!.env.example
+
+# ==============================================
+# Uploads de usuários (fotos, documentos, vídeos)
+# A pasta fica no repositório (.gitkeep), o conteúdo não
+# ==============================================
+app/carga_veiculo/foto_veiculo/*
+!app/carga_veiculo/foto_veiculo/.gitkeep
+app/carga_veiculo/foto_avaria/*
+!app/carga_veiculo/foto_avaria/.gitkeep
+app/carga_veiculo/documentos/*
+!app/carga_veiculo/documentos/.gitkeep
+app/veiculo1/crlv/*
+!app/veiculo1/crlv/.gitkeep
+app/veiculo/crlv/*
+!app/veiculo/crlv/.gitkeep
+app/dirseg/videos/*
+!app/dirseg/videos/.gitkeep
+app/dirtrans/midia_app/arquivos/*
+!app/dirtrans/midia_app/arquivos/.gitkeep
+
+# ==============================================
+# Docker / banco local
+# ==============================================
+# Dumps do banco usados na importação inicial
+docker/mysql/init/*.sql
+docker/mysql/init/*.sql.gz
+
+# ==============================================
+# Logs, temporários e backups
+# ==============================================
+*.log
+error_log
+*.bak
+*.tmp
+*.swp
+*.zip
+mobile/home/test_write.txt
+
+# ==============================================
+# Sistema operacional / editores
+# ==============================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.code-workspace
+
+# Configurações locais do Claude Code
+.claude/settings.local.json

@@ -1,0 +1,32 @@
+# Usado apenas se uma imagem for construída a partir da raiz do projeto.
+# (No docker-compose.yml o build usa ./docker/php e o código entra por volume.)
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+docker-compose.yml
+docker/mysql
+docker/phpmyadmin
+
+# Uploads de usuários (pesados e com dados pessoais)
+app/carga_veiculo/foto_veiculo
+app/carga_veiculo/foto_avaria
+app/carga_veiculo/documentos
+app/veiculo1/crlv
+app/veiculo/crlv
+app/dirseg/videos
+app/dirtrans/midia_app/arquivos
+
+# Logs, temporários e editores
+*.log
+error_log
+*.bak
+*.tmp
+*.swp
+*.zip
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+.claude

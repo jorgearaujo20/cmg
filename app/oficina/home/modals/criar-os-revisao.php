@@ -1,0 +1,89 @@
+<div class="modal fade" id="criarOsOficinaRevisaoMissaoModal" tabindex="-1" role="dialog" aria-labelledby="criarOsOficinaRevisaoMissaoTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="criarOsOficinaRevisaoMissaoTitle"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="font-size:12px;">
+                <form id="form-cad-os-revisao">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <h5 class="text-center">CASA MILITAR DO GOVERNADOR<br>
+                                Diretoria de Transporte</h5>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <h6 class="text-center">ORDEM DE SERVIÇO OFICINA</h6>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="form-group row">
+                                        <label for="inputEditNumeroOs1" class="col-sm-3 col-form-label">Número Ordem Serviço:</label>
+                                        <div class="col-sm-4">
+                                            <div class="form-group">
+                                                <div class="input-group mb-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">OF-</div>
+                                                    </div>
+                                                    <input type="number" class="form-control" id="numero-os-revisao" name="numero_os">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">/<?= date('Y') ?></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <table class="table table-bordered ">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-center">Veículo</th>
+                                                    <th class="text-center">Km</th>
+                                                    <th class="text-center">Situação</th>
+                                                    <th class="text-center">Criado</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="lista-revisao-veiculo-os"></tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-xs-12 col-sm-8 col-md-8">
+                                        <div class="form-group row">
+                                            <table class="table table-bordered ">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="text-center">Chefe Operações</th>
+                                                        <th class="text-center">Data</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="lista-chefe-operacao-os"></tbody>
+                                            </table>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEditNumeroOs1" class="col-sm-3 col-form-label">Observação:</label>
+                                            <div class="col-sm-9">
+                                                <div class="form-group">
+                                                    <div class="input-group mb-2">
+                                                        <textarea name="observacao" class="form-control" rows="3"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-row-reverse">
+                                        <button type="submit" class="btn btn-success">CRIAR O.S</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-whitesmoke">
+                <!-- <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button> -->
+            </div>
+        </div>
+    </div>
+</div>
