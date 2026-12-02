@@ -1,4 +1,4 @@
-<div class="modal fade" id="autorizacaoVeiculoMissaoModal" tabindex="-1" role="dialog" aria-labelledby="autorizacaoVeiculoMissaoTitle" aria-hidden="true">
+<div class="modal fade cmg-modal" id="autorizacaoVeiculoMissaoModal" tabindex="-1" role="dialog" aria-labelledby="autorizacaoVeiculoMissaoTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable" role="document">
         <div class="modal-content">
             <div class="modal-header">

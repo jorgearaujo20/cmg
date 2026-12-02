@@ -1,4 +1,4 @@
-<div class="modal fade" id="addEfetvioMissaoModal" tabindex="-1" role="dialog" aria-labelledby="addEfetvioMissaoTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+<div class="modal fade cmg-modal" id="addEfetvioMissaoModal" tabindex="-1" role="dialog" aria-labelledby="addEfetvioMissaoTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-dialog-scrollable" role="document">
         <div class="modal-content">
             <div class="modal-header">

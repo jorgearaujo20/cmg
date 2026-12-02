@@ -141,7 +141,7 @@
     }
 </style>
 
-<div class="modal fade" id="criarOsMissaoModal" tabindex="-1" role="dialog" aria-labelledby="criarOsMissaoModalTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+<div class="modal fade cmg-modal" id="criarOsMissaoModal" tabindex="-1" role="dialog" aria-labelledby="criarOsMissaoModalTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
         <div class="modal-content">
 

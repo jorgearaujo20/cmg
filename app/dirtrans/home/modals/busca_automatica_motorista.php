@@ -120,7 +120,7 @@
     }
 </style>
 
-<div class="modal fade" id="buscaAutomaticaMissaoModal" tabindex="-1" role="dialog" aria-labelledby="buscaAutomaticaMissaoTitle" aria-hidden="true">
+<div class="modal fade cmg-modal" id="buscaAutomaticaMissaoModal" tabindex="-1" role="dialog" aria-labelledby="buscaAutomaticaMissaoTitle" aria-hidden="true">
     <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable" role="document">
         <div class="modal-content">
             

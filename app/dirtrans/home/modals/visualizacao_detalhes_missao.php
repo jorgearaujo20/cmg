@@ -1,4 +1,4 @@
-<div class="modal fade" id="visualizarDetalhesMissaoModal" tabindex="-1" role="dialog" aria-labelledby="visualizarDetalhesMissaoTitle" aria-hidden="true">
+<div class="modal fade cmg-modal" id="visualizarDetalhesMissaoModal" tabindex="-1" role="dialog" aria-labelledby="visualizarDetalhesMissaoTitle" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
         <div class="modal-content">
             <div class="modal-header">

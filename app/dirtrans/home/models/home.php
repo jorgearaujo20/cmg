@@ -118,7 +118,7 @@ function listarSituacaoVeiculosModalHome($conn, $query_where) {
         $tipo_deslocamento = 'ORDINÁRIO';
         $deslocamento = 'Serviço Ordinário de Plantão';
         $exibir_cidade = '';
-        $badgeStyle = 'background: #e0e7ff; color: #4f46e5; border: 1px solid #c7d2fe;';
+        $badgeStyle = 'background: #eef0fb; color: #1f35b5;';
         $icon = 'fa-calendar-alt';
 
         // 🧠 MAPEAMENTO INTELIGENTE DE SEÇÕES BASEADO NO DESLOCAMENTO
@@ -126,7 +126,7 @@ function listarSituacaoVeiculosModalHome($conn, $query_where) {
             case 2: // 📝 ORDEM DE SERVIÇO
                 $tipo_deslocamento = 'ORDEM SERVIÇO';
                 $icon = 'fa-truck-moving';
-                $badgeStyle = 'background: #fee2e2; color: #ef4444; border: 1px solid #fca5a5;';
+                $badgeStyle = 'background: #0b0b0c; color: #f5b400;';
                 
                 if (!empty($row['numero_ordem'])) {
                     $ano_os = date('Y', strtotime($row['os_created']));
@@ -140,21 +140,21 @@ function listarSituacaoVeiculosModalHome($conn, $query_where) {
             case 3: // 🛠️ OFICINA / MANUTENÇÃO
                 $tipo_deslocamento = 'OFICINA';
                 $icon = 'fa-tools';
-                $badgeStyle = 'background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5;';
+                $badgeStyle = 'background: #fdecec; color: #c8161d;';
                 $deslocamento = '<strong>Movimentação:</strong> Manutenção Preventiva/Corretiva';
                 break;
 
             case 4: // ⚙️ OUTROS
                 $tipo_deslocamento = 'OUTROS';
                 $icon = 'fa-ellipsis-h';
-                $badgeStyle = 'background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;';
+                $badgeStyle = 'background: #f1f5f9; color: #64748b;';
                 $deslocamento = !empty($row['observacao']) ? '<strong>Observação:</strong> ' . $row['observacao'] : 'Sem observações registradas';
                 break;
 
             case 5: // 🤝 EMPRÉSTIMO
                 $tipo_deslocamento = 'EMPRÉSTIMO';
                 $icon = 'fa-handshake';
-                $badgeStyle = 'background: #fef3c7; color: #d97706; border: 1px solid #fde68a;';
+                $badgeStyle = 'background: #fef6dc; color: #9a6b00;';
                 $deslocamento = !empty($row['local_emprestimo']) ? '<strong>Carga Cedida:</strong> ' . $row['local_emprestimo'] : 'Local de empréstimo não informado';
                 break;
 
@@ -171,60 +171,51 @@ function listarSituacaoVeiculosModalHome($conn, $query_where) {
         // Isolamento visual da cidade alvo na barra superior do Accordion
         $html_cidade = '';
         if (!empty($exibir_cidade)) {
-            $html_cidade = '<span class="badge bg-light text-muted d-none d-md-inline-block" style="font-weight: 700; font-size: 11px; border: 1px solid #e2e8f0;">
-                                <i class="fas fa-map-marker-alt text-primary"></i> ' . $exibir_cidade . '
-                            </span>';
+            $html_cidade = '<span class="cmg-tag d-none d-md-inline-block"><i class="fas fa-map-marker-alt" style="color:#c8161d; margin-right:4px;"></i>' . $exibir_cidade . '</span>';
         }
 
         // 🎨 RENDERIZAÇÃO DO TEMPLATE DESIGN SYSTEM CMG
         $dados['lista'] .= '
-        <div class="card mb-3" style="border: 1px solid #e2e8f0 !important; border-radius: 12px !important; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.02) !important;">
-            
-            <div class="card-header d-flex justify-content-between align-items-center" 
-                 role="button" data-toggle="collapse" data-target="#panel-body-' . $row['id'] . '" aria-expanded="false"
-                 style="background: #ffffff; padding: 14px 20px; border-bottom: none; cursor: pointer; transition: background 0.15s;">
-                
-                <div class="d-flex align-items-center gap-3 flex-wrap">
-                    <span class="badge" style="' . $badgeStyle . ' font-weight: 800; font-size: 11px; padding: 5px 10px; border-radius: 6px;">
-                        <i class="fas ' . $icon . '"></i> ' . $tipo_deslocamento . '
-                    </span>
-                    <span style="font-size: 14px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px;">
-                        ' . $row['placa'] . ' <span style="color:#64748b; font-weight:600; font-size:13px; margin-left:4px;">(' . $row['modelo'] . ')</span>
-                    </span>
+        <div class="cmg-fleet">
+
+            <div class="cmg-fleet__head"
+                 role="button" data-toggle="collapse" data-target="#panel-body-' . $row['id'] . '" aria-expanded="false">
+
+                <div class="cmg-fleet__id">
+                    <div class="cmg-vehicle">
+                        <span class="cmg-plate">' . $row['placa'] . '</span>
+                        <span class="cmg-vehicle__model">' . $row['modelo'] . '</span>
+                    </div>
+                    <span class="cmg-pill" style="' . $badgeStyle . '">' . $tipo_deslocamento . '</span>
                     ' . $html_cidade . '
                 </div>
-                
-                <div class="d-flex align-items-center gap-2">
-                    <span style="font-size: 12px; font-weight: 700; color: #94a3b8;"><i class="fas fa-clock"></i> ' . $data_header . '</span>
-                    <i class="fas fa-chevron-down text-muted" style="font-size: 12px; margin-left: 8px;"></i>
+
+                <div class="cmg-fleet__side">
+                    <span class="cmg-date cmg-fleet__date"><i class="far fa-calendar-alt"></i>' . $data_header . '</span>
+                    <i class="fas fa-chevron-down"></i>
                 </div>
             </div>
 
             <div class="collapse" id="panel-body-' . $row['id'] . '" data-parent="#accordion">
-                <div class="card-body" style="background: #f8fafc; border-top: 1px solid #f1f5f9; padding: 20px;">
-                    <div class="row g-3">
-                        
-                        <div class="col-12 col-md-6 col-lg-3">
-                            <div style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Finalidade do Uso</div>
-                            <div style="font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 4px;">' . $deslocamento . '</div>
+                <div class="cmg-fleet__body">
+                    <dl class="cmg-facts">
+                        <div>
+                            <dt><i class="fas ' . $icon . '"></i> Finalidade do uso</dt>
+                            <dd>' . $deslocamento . '</dd>
                         </div>
-
-                        <div class="col-12 col-md-6 col-lg-3">
-                            <div style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Motorista Escalado</div>
-                            <div style="font-size: 13px; font-weight: 700; color: #334155; margin-top: 4px;"><i class="fas fa-user-shield text-muted" style="font-size:11px;"></i> ' . $row['efetivo'] . '</div>
+                        <div>
+                            <dt>Motorista escalado</dt>
+                            <dd>' . $row['efetivo'] . '</dd>
                         </div>
-
-                        <div class="col-12 col-md-6 col-lg-3">
-                            <div style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Despacho de Saída</div>
-                            <div style="font-size: 13px; font-weight: 700; color: #334155; margin-top: 4px;"><i class="fas fa-history text-muted" style="font-size:11px;"></i> ' . $data_corpo . '</div>
+                        <div>
+                            <dt>Despacho de saída</dt>
+                            <dd class="tnum">' . $data_corpo . '</dd>
                         </div>
-
-                        <div class="col-12 col-md-6 col-lg-3">
-                            <div style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Odômetro Inicial</div>
-                            <div style="font-size: 13px; font-weight: 800; color: #4f46e5; margin-top: 4px;"><i class="fas fa-tachometer-alt" style="font-size:11px;"></i> ' . $row['km_saida'] . ' KM</div>
+                        <div>
+                            <dt>Odômetro inicial</dt>
+                            <dd class="is-km">' . $row['km_saida'] . ' KM</dd>
                         </div>
-
-                    </div>
+                    </dl>
                 </div>
             </div>
 

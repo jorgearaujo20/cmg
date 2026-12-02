@@ -159,9 +159,13 @@ if (isset($_GET['lista-ordem-servico'])) {
         } */
        if (mysqli_num_rows($resLista) <= 0) {
     // ── PC: linha vazia na tabela ──
-    $dados['lista'] .= '<tr><td colspan="8" class="text-center text-danger" style="font-weight:700; padding:20px;"><i class="fas fa-exclamation-circle"></i> NENHUM REGISTRO ENCONTRADO</td></tr>';
+    $dados['lista'] .= '<tr class="cmg-empty"><td colspan="8">
+        <div class="cmg-empty__icon"><i class="fas fa-file-invoice"></i></div>
+        <div class="cmg-empty__title">Nenhuma ordem de serviço encontrada</div>
+        <div class="cmg-empty__text">Ajuste a pesquisa ou crie uma nova O.S.</div>
+    </td></tr>';
     // ── Mobile: card vazio ──
-    $dados['cards'] = '<div class="os-card-empty"><i class="fas fa-exclamation-circle"></i> NENHUM REGISTRO ENCONTRADO</div>';
+    $dados['cards'] = '<div class="os-card-empty"><div class="cmg-empty__icon"><i class="fas fa-file-invoice"></i></div><div class="cmg-empty__title">Nenhuma ordem de serviço encontrada</div><div class="cmg-empty__text">Ajuste a pesquisa ou crie uma nova O.S.</div></div>';
 
 } else {
 
@@ -173,23 +177,23 @@ if (isset($_GET['lista-ordem-servico'])) {
         // ── Status ──
         switch ($row['status']) {
             case 0:
-                $status = '<span class="badge bg-light-warning text-warning" style="font-weight:800; padding: 4px 10px; border-radius: 6px;"><i class="fas fa-clock"></i> AGUARDANDO</span>';
-                $statusCard = '<span class="os-card-badge bg-warning text-white"><i class="fas fa-clock"></i> AGUARDANDO</span>';
+                $status = '<span class="cmg-pill cmg-pill--aguardando">AGUARDANDO</span>';
+                $statusCard = '<span class="cmg-pill cmg-pill--aguardando">AGUARDANDO</span>';
                 $barraClasse = 'aguardando';
                 break;
             case 1:
-                $status = '<span class="badge bg-light-info text-info" style="font-weight:800; padding: 4px 10px; border-radius: 6px;"><i class="fas fa-sync-alt"></i> ANDAMENTO</span>';
-                $statusCard = '<span class="os-card-badge bg-info text-white"><i class="fas fa-sync-alt"></i> ANDAMENTO</span>';
+                $status = '<span class="cmg-pill cmg-pill--andamento">ANDAMENTO</span>';
+                $statusCard = '<span class="cmg-pill cmg-pill--andamento">ANDAMENTO</span>';
                 $barraClasse = 'andamento';
                 break;
             case 2:
-                $status = '<span class="badge bg-light-success text-success" style="font-weight:800; padding: 4px 10px; border-radius: 6px;"><i class="fas fa-check-circle"></i> REALIZADA</span>';
-                $statusCard = '<span class="os-card-badge bg-success text-white"><i class="fas fa-check-circle"></i> REALIZADA</span>';
+                $status = '<span class="cmg-pill cmg-pill--realizada">REALIZADA</span>';
+                $statusCard = '<span class="cmg-pill cmg-pill--realizada">REALIZADA</span>';
                 $barraClasse = 'realizada';
                 break;
             default:
-                $status = '<span class="badge bg-light-danger text-danger" style="font-weight:800; padding: 4px 10px; border-radius: 6px;"><i class="fas fa-times-circle"></i> ENCERRADA</span>';
-                $statusCard = '<span class="os-card-badge bg-danger text-white"><i class="fas fa-times-circle"></i> ENCERRADA</span>';
+                $status = '<span class="cmg-pill cmg-pill--encerrada">ENCERRADA</span>';
+                $statusCard = '<span class="cmg-pill cmg-pill--encerrada">ENCERRADA</span>';
                 $barraClasse = 'encerrada';
                 break;
         }
@@ -211,28 +215,26 @@ if (isset($_GET['lista-ordem-servico'])) {
         $resAss = mysqli_stmt_get_result($stmtAss);
 
         if (mysqli_num_rows($resAss) <= 0) {
-            $assinatura     = '<button type="button" class="btn btn-warning btn-sm btn-action-assinatura" data-id="'.$row['id'].'" data-modo="novo" style="font-weight:800; padding: 4px 12px; border-radius: 6px; font-size:11px;"><i class="fas fa-clock"></i> AGUARDANDO</button>';
-            $assinaturaCard = '<span class="os-card-badge bg-warning text-white"><i class="fas fa-clock"></i> AGUARDANDO</span>';
+            $assinatura     = '<button type="button" class="btn-action-assinatura cmg-btn-ver cmg-btn-ver--assinar" data-id="'.$row['id'].'" data-modo="novo"><i class="fas fa-signature"></i> Assinar</button>';
+            $assinaturaCard = '<span class="cmg-pill cmg-pill--aguardando">AGUARDANDO</span>';
         } else {
             $rowAss = mysqli_fetch_assoc($resAss);
             $dataVisualizacao = !empty($rowAss['updated']) ? date('d/m/Y H:i', strtotime($rowAss['updated'])) : 'Data indisponível';
             $badgeVisualizado = ((int)$rowAss['visualizado'] === 1)
-                ? '<span title="Visualizado pelo Chefe em: ' . $dataVisualizacao . '" class="indicator-read-status" style="margin-left: 6px; cursor: help; color: #3b82f6;"><i class="fas fa-check-double" style="font-size: 10px;"></i></span>'
+                ? '<span title="Visualizado pelo Chefe em: ' . $dataVisualizacao . '" class="indicator-read-status"><i class="fas fa-check-double"></i></span>'
                 : '';
 
             if ((int)$rowAss['autorizacao'] === 0) {
-                $assinatura     = '<button type="button" class="btn btn-danger btn-sm btn-action-assinatura" data-id="'.$row['id'].'" data-modo="corrigir" style="font-weight:800; padding: 4px 12px; border-radius: 6px; font-size:11px;">CORRIGIR</button>';
-                $assinaturaCard = '<span class="os-card-badge bg-danger text-white"><i class="fas fa-times"></i> CORRIGIR</span>';
+                $assinatura     = '<button type="button" class="btn-action-assinatura cmg-btn-ver cmg-btn-ver--corrigir" data-id="'.$row['id'].'" data-modo="corrigir"><i class="fas fa-pen"></i> Corrigir</button>';
+                $assinaturaCard = '<span class="cmg-pill cmg-pill--perigo">CORRIGIR</span>';
             } else {
-                $assinatura = '<div style="line-height:1.3; text-align:center;">
-                    <span class="text-success" style="font-weight:800; font-size:12px;">
-                        <i class="fas fa-check-circle"></i> ASSINADO' . $badgeVisualizado . '
-                    </span><br>
-                    <small class="text-muted" style="font-size:10px; font-weight:600;">'.$rowAss['sigla'].' '.$rowAss['efetivo'].'</small>
+                $assinatura = '<div class="cmg-sign">
+                    <span class="cmg-pill cmg-pill--realizada">ASSINADO' . $badgeVisualizado . '</span>
+                    <span class="cmg-sign__name">'.$rowAss['sigla'].' '.$rowAss['efetivo'].'</span>
                 </div>';
-                $assinaturaCard = '<div class="os-card-assinatura">
-                    <span class="assinado-titulo"><i class="fas fa-check-circle"></i> ASSINADO '.$badgeVisualizado.'</span>
-                    <span class="assinado-nome">'.$rowAss['sigla'].' '.$rowAss['efetivo'].'</span>
+                $assinaturaCard = '<div class="cmg-sign" style="align-items:flex-end;">
+                    <span class="cmg-pill cmg-pill--realizada">ASSINADO'.$badgeVisualizado.'</span>
+                    <span class="cmg-sign__name">'.$rowAss['sigla'].' '.$rowAss['efetivo'].'</span>
                 </div>';
             }
         }
@@ -242,15 +244,15 @@ if (isset($_GET['lista-ordem-servico'])) {
         // PC — Linha da tabela (INALTERADA do original)
         // ════════════════════════════════════════════
         $dados['lista'] .= '<tr>
-            <td class="text-left" style="font-weight: 700; color: #0f172a;">DT-'.$row['numero_ordem'].'/'.$ano_os.'</td>
-            <td class="text-center">'.$status.'</td>
+            <td><span class="cmg-os-num">DT-'.$row['numero_ordem'].'/'.$ano_os.'</span></td>
+            <td>'.$status.'</td>
             <td class="text-center">'.$assinatura.'</td>
-            <td class="text-center" style="color: #475569; font-weight: 600;">'.$row['solicitante'].'</td>
-            <td class="text-center" style="color: #475569; font-weight: 600;">'.$row['nome'].'</td>
-            <td class="text-center" style="color: #64748b; font-weight: 700;">'.$data_inicio.'</td>
-            <td class="text-center" style="color: #64748b; font-weight: 700;">'.$data_fim.'</td>
-            <td class="text-center">
-                <button type="button" class="btn-premium-icon btn-info-premium btn-sm btn-visual" data-id="'.$row['id'].'" style="height: 30px; padding: 0 12px; font-size: 11px !important;"><i class="fas fa-eye"></i> Visualizar</button>
+            <td class="cmg-solicitante">'.$row['solicitante'].'</td>
+            <td class="cmg-text-strong">'.$row['nome'].'</td>
+            <td class="text-center"><span class="cmg-date"><i class="far fa-calendar-alt"></i>'.$data_inicio.'</span></td>
+            <td class="text-center"><span class="cmg-date"><i class="far fa-calendar-check"></i>'.$data_fim.'</span></td>
+            <td class="text-right">
+                <button type="button" class="btn-visual cmg-btn-ver" data-id="'.$row['id'].'"><i class="fas fa-eye"></i> Visualizar</button>
             </td>
         </tr>';
 
@@ -259,12 +261,11 @@ if (isset($_GET['lista-ordem-servico'])) {
         // ════════════════════════════════════════════
         $dados['cards'] .= '
         <div class="os-card-item">
-            <div style="display: flex;">
                 <div class="os-card-bar '.$barraClasse.'"></div>
                 <div style="flex: 1; min-width: 0;">
                     <div class="os-card-header">
-                        <span class="os-card-numero">DT-'.$row['numero_ordem'].'/'.$ano_os.'</span>
-                        <button type="button" class="os-card-btn-visual btn-visual" data-id="'.$row['id'].'">
+                        <span class="cmg-os-num">DT-'.$row['numero_ordem'].'/'.$ano_os.'</span>
+                        <button type="button" class="btn-visual cmg-btn-ver" data-id="'.$row['id'].'">
                             <i class="fas fa-eye"></i> Visualizar
                         </button>
                     </div>
@@ -279,23 +280,22 @@ if (isset($_GET['lista-ordem-servico'])) {
                         </div>
                         <div class="os-card-linha">
                             <span class="os-card-label">Solicitante</span>
-                            <span class="os-card-valor" style="color: #475569; font-weight: 700;">'.$row['solicitante'].'</span>
+                            <span class="os-card-valor">'.$row['solicitante'].'</span>
                         </div>
                         <div class="os-card-linha">
                             <span class="os-card-label">Cidade</span>
-                            <span class="os-card-valor" style="color: #475569; font-weight: 700;">'.$row['nome'].'</span>
+                            <span class="os-card-valor">'.$row['nome'].'</span>
                         </div>
                         <div class="os-card-linha">
                             <span class="os-card-label">Início</span>
-                            <span class="os-card-valor" style="color: #64748b; font-weight: 700;">'.$data_inicio.'</span>
+                            <span class="os-card-valor">'.$data_inicio.'</span>
                         </div>
                         <div class="os-card-linha">
                             <span class="os-card-label">Fim</span>
-                            <span class="os-card-valor" style="color: #64748b; font-weight: 700;">'.$data_fim.'</span>
+                            <span class="os-card-valor">'.$data_fim.'</span>
                         </div>
                     </div>
                 </div>
-            </div>
         </div>';
     }
 }
@@ -309,9 +309,9 @@ if (isset($_GET['lista-ordem-servico'])) {
         $registro_final   = (($offset + $limite_por_pagina) > $total_registros) ? $total_registros : $offset + $limite_por_pagina;
 
         $htmlPag = '<div class="pagination-info-text">
-                        Exibindo <span style="color:#0f172a; font-weight:700;">'.$registro_inicial.'-'.$registro_final.'</span> de <span style="color:#0f172a; font-weight:700;">'.$total_registros.'</span> registros
+                        Exibindo <span>'.$registro_inicial.'–'.$registro_final.'</span> de <span>'.$total_registros.'</span>
                     </div>
-                    <ul class="pagination-pages-list" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 0;">';
+                    <ul class="pagination-pages-list">';
         
         $classeVoltar = ($pagina_atual <= 1) ? 'disabled' : '';
         $pagAnterior  = $pagina_atual - 1;

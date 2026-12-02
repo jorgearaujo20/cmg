@@ -1,0 +1,1482 @@
+/* =========================================================================
+   CMG · Painel da DIRTRANS — Design System
+   Mesmo padrão visual do painel da despachante (app/despachante/home/home.css),
+   copiado para cá para a pasta dirtrans ser independente no servidor.
+   Paleta baseada no brasão da Casa Militar (preto, ouro, vermelho, azul).
+   Somente apresentação: nenhuma regra de negócio depende destas classes.
+   ========================================================================= */
+
+
+.cmg-dash,
+.cmg-modal {
+    --cmg-black: #0b0b0c;
+    --cmg-black-2: #18181b;
+    --cmg-gold: #f5b400;
+    --cmg-gold-hover: #e0a400;
+    --cmg-gold-ink: #9a6b00;
+    --cmg-gold-soft: #fef6dc;
+    --cmg-red: #c8161d;
+    --cmg-red-hover: #a51218;
+    --cmg-red-soft: #fdecec;
+    --cmg-blue: #1f35b5;
+    --cmg-blue-soft: #eef0fb;
+    --cmg-green: #15803d;
+    --cmg-green-hover: #116632;
+    --cmg-green-soft: #ecfdf3;
+
+    --ink-900: #0f172a;
+    --ink-700: #334155;
+    --ink-600: #475569;
+    --ink-500: #64748b;
+    --ink-400: #94a3b8;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .04);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, .07);
+    --shadow-lg: 0 24px 60px rgba(15, 23, 42, .18);
+    --ring: 0 0 0 3px rgba(245, 180, 0, .25);
+
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cmg-dash .tnum,
+.cmg-modal .tnum { font-variant-numeric: tabular-nums; }
+
+/* =========================================================================
+   PÁGINA
+   ========================================================================= */
+.cmg-dash {
+    color: var(--ink-700);
+    padding: 8px 0 24px;
+    animation: cmg-fade-in .35s ease-out both;
+}
+
+@keyframes cmg-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Cabeçalho ---------- */
+.cmg-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--cmg-black) 0%, var(--cmg-black-2) 100%);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--cmg-gold);
+    box-shadow: var(--shadow-md);
+}
+
+.cmg-header__brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+
+.cmg-header__logo {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(245, 180, 0, .35);
+}
+
+.cmg-header__eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--cmg-gold);
+    margin: 0 0 2px;
+}
+
+.cmg-header__title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -.2px;
+}
+
+.cmg-header__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e4e4e7;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .1);
+    padding: 8px 14px;
+    border-radius: 999px;
+}
+
+.cmg-header__meta i { color: var(--cmg-gold); }
+
+/* ---------- KPIs ---------- */
+.cmg-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cmg-kpi {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.cmg-kpi:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+.cmg-kpi::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--line);
+    transition: background .2s;
+}
+
+.cmg-kpi__icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: var(--surface-3);
+    color: var(--ink-400);
+    transition: background .2s, color .2s;
+}
+
+.cmg-kpi__body { flex: 1; min-width: 0; }
+
+.cmg-kpi__label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--ink-500);
+    margin-bottom: 6px;
+}
+
+.cmg-kpi__value {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink-900);
+    font-variant-numeric: tabular-nums;
+}
+
+.cmg-kpi__hint {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+    color: var(--cmg-green);
+}
+
+.cmg-kpi__hint .is-on { display: none; }
+.cmg-kpi.is-active .cmg-kpi__hint .is-on  { display: inline; }
+.cmg-kpi.is-active .cmg-kpi__hint .is-off { display: none; }
+
+.cmg-kpi__dot {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: none;
+}
+
+.cmg-kpi.is-active .cmg-kpi__dot { display: block; animation: cmg-ping 2.2s ease-out infinite; }
+
+@keyframes cmg-ping {
+    0%   { box-shadow: 0 0 0 0 currentColor; }
+    70%  { box-shadow: 0 0 0 7px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.cmg-kpi--os.is-active::before        { background: var(--cmg-blue); }
+.cmg-kpi--os.is-active .cmg-kpi__icon { background: var(--cmg-blue-soft); color: var(--cmg-blue); }
+.cmg-kpi--os.is-active .cmg-kpi__dot  { background: var(--cmg-blue); color: rgba(31, 53, 181, .45); }
+.cmg-kpi--os.is-active .cmg-kpi__hint { color: var(--cmg-blue); }
+
+.cmg-kpi--avaria.is-active::before        { background: var(--cmg-gold); }
+.cmg-kpi--avaria.is-active .cmg-kpi__icon { background: var(--cmg-gold-soft); color: var(--cmg-gold-ink); }
+.cmg-kpi--avaria.is-active .cmg-kpi__dot  { background: var(--cmg-gold); color: rgba(245, 180, 0, .5); }
+.cmg-kpi--avaria.is-active .cmg-kpi__hint { color: var(--cmg-gold-ink); }
+
+.cmg-kpi--sinistro.is-active::before        { background: var(--cmg-red); }
+.cmg-kpi--sinistro.is-active .cmg-kpi__icon { background: var(--cmg-red-soft); color: var(--cmg-red); }
+.cmg-kpi--sinistro.is-active .cmg-kpi__dot  { background: var(--cmg-red); color: rgba(200, 22, 29, .45); }
+.cmg-kpi--sinistro.is-active .cmg-kpi__hint { color: var(--cmg-red); }
+
+/* ---------- Card principal + abas ---------- */
+.cmg-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.cmg-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 0 20px;
+    margin: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.cmg-tabs .nav-item { margin-bottom: -1px; }
+
+.cmg-tabs .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 16px 14px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    color: var(--ink-500);
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    transition: color .15s, border-color .15s;
+}
+
+.cmg-tabs .nav-link i { font-size: 13px; opacity: .8; }
+.cmg-tabs .nav-link:hover { color: var(--ink-900); border-bottom-color: var(--line); }
+
+.cmg-tabs .nav-link.active {
+    color: var(--cmg-black);
+    background: transparent;
+    border-bottom-color: var(--cmg-gold);
+}
+
+.cmg-tabs .nav-link.active i { color: var(--cmg-gold-ink); opacity: 1; }
+
+.cmg-card__body { padding: 20px; }
+
+/* ---------- Barra de ferramentas / busca ---------- */
+.cmg-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cmg-search { position: relative; flex: 1; max-width: 420px; min-width: 220px; }
+
+.cmg-search i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-400);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.cmg-search input.form-control {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px 0 38px;
+    font-size: 13px;
+    color: var(--ink-900);
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+.cmg-search input.form-control:focus {
+    background: var(--surface);
+    border-color: var(--cmg-gold);
+    box-shadow: var(--ring);
+    outline: none;
+}
+
+.cmg-toolbar__help {
+    font-size: 12px;
+    color: var(--ink-500);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cmg-toolbar__help i { color: var(--ink-400); }
+
+/* =========================================================================
+   TABELAS (página e modais)
+   ========================================================================= */
+.cmg-table-wrap {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+}
+
+.cmg-table {
+    width: 100%;
+    margin: 0;
+    font-size: 13px;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--ink-700);
+}
+
+.cmg-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface-3);
+    color: var(--ink-600);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.cmg-table tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-top: none;
+    border-bottom: 1px solid var(--line);
+}
+
+.cmg-table tbody tr:last-child td { border-bottom: none; }
+.cmg-table tbody tr { transition: background-color .15s; }
+.cmg-table tbody tr:hover { background-color: var(--surface-2); }
+
+/* O.S ainda não visualizada (o botão com a classe vem do PHP) */
+.cmg-table tbody tr:has(.classe-os-urgente-glow) { background-color: #fffbeb; }
+.cmg-table tbody tr:has(.classe-os-urgente-glow) td:first-child { box-shadow: inset 4px 0 0 var(--cmg-gold); }
+
+/* ---------- Células ---------- */
+.cmg-os-num {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--ink-900);
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .2px;
+    white-space: nowrap;
+}
+
+.cmg-solicitante { font-weight: 600; color: var(--ink-600); }
+.cmg-text-strong { font-weight: 600; color: var(--ink-700); }
+.cmg-text-muted  { color: var(--ink-500); }
+
+.cmg-date {
+    font-weight: 600;
+    color: var(--ink-500);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cmg-date i { color: var(--ink-400); margin-right: 5px; }
+.cmg-date.text-success { color: var(--cmg-green) !important; }
+.cmg-date.text-warning { color: var(--cmg-gold-ink) !important; }
+.cmg-date.text-danger  { color: var(--cmg-red) !important; }
+.cmg-date.text-success i,
+.cmg-date.text-warning i,
+.cmg-date.text-danger i { color: inherit; opacity: .8; }
+
+/* Veículo: placa no estilo Mercosul + modelo */
+.cmg-vehicle { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+.cmg-plate {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: var(--ink-900);
+    background: #ffffff;
+    border: 1.5px solid var(--ink-900);
+    border-top: 5px solid var(--cmg-blue);
+    border-radius: 4px;
+    padding: 1px 8px 2px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cmg-vehicle__model {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-500);
+    letter-spacing: .3px;
+    text-transform: uppercase;
+}
+
+.cmg-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-600);
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    padding: 3px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* ---------- Pílulas de status ---------- */
+.cmg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.cmg-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.cmg-pill--aguardando { background: var(--cmg-gold-soft); color: var(--cmg-gold-ink); }
+.cmg-pill--andamento  { background: var(--cmg-blue-soft); color: var(--cmg-blue); }
+.cmg-pill--realizada  { background: var(--cmg-green-soft); color: var(--cmg-green); }
+.cmg-pill--encerrada,
+.cmg-pill--neutro     { background: var(--surface-3); color: var(--ink-500); }
+.cmg-pill--perigo     { background: var(--cmg-red-soft); color: var(--cmg-red); }
+
+a.cmg-pill--perigo:hover { background: var(--cmg-red); color: #ffffff; text-decoration: none; }
+
+/* ---------- Botões de ação nas linhas ---------- */
+.cmg-dash .cmg-btn-ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--cmg-blue);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+
+.cmg-dash .cmg-btn-ver i { font-size: 11px; }
+.cmg-dash .cmg-btn-ver:hover { background: var(--cmg-blue-soft); border-color: var(--cmg-blue); color: var(--cmg-blue); text-decoration: none; }
+.cmg-dash .cmg-btn-ver:focus-visible { outline: none; box-shadow: var(--ring); }
+
+/* Variações por ação */
+.cmg-dash .cmg-btn-ver--pagar { color: var(--cmg-green); }
+.cmg-dash .cmg-btn-ver--pagar:hover { background: var(--cmg-green-soft); border-color: var(--cmg-green); color: var(--cmg-green); }
+
+.cmg-dash .cmg-btn-ver--ficha,
+.cmg-dash .cmg-btn-ver--devolver { color: var(--cmg-gold-ink); }
+.cmg-dash .cmg-btn-ver--ficha:hover,
+.cmg-dash .cmg-btn-ver--devolver:hover { background: var(--cmg-gold-soft); border-color: var(--cmg-gold); color: var(--cmg-gold-ink); }
+
+/* O.S nova: botão dourado com anel pulsante discreto + selo "Nova" */
+.cmg-dash .cmg-btn-ver.classe-os-urgente-glow {
+    color: var(--cmg-black);
+    background: var(--cmg-gold);
+    border-color: var(--cmg-gold);
+    animation: cmg-glow 1.8s ease-out infinite;
+}
+
+.cmg-dash .cmg-btn-ver.classe-os-urgente-glow:hover { background: var(--cmg-gold-hover); border-color: var(--cmg-gold-hover); }
+
+.cmg-dash .cmg-btn-ver.classe-os-urgente-glow::after {
+    content: 'Nova';
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--cmg-gold);
+    background: var(--cmg-black);
+    padding: 2px 6px;
+    border-radius: 999px;
+}
+
+@keyframes cmg-glow {
+    0%   { box-shadow: 0 0 0 0 rgba(245, 180, 0, .55); }
+    70%  { box-shadow: 0 0 0 9px rgba(245, 180, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 180, 0, 0); }
+}
+
+/* ---------- Estados vazio / carregando ---------- */
+.cmg-empty td { padding: 48px 16px !important; text-align: center; }
+
+.cmg-empty__icon {
+    width: 52px; height: 52px; margin: 0 auto 12px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface-3); color: var(--ink-400); font-size: 20px;
+}
+
+.cmg-empty__title { font-size: 14px; font-weight: 700; color: var(--ink-900); margin-bottom: 4px; }
+.cmg-empty__text  { font-size: 13px; color: var(--ink-500); }
+
+.cmg-skeleton {
+    display: block;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--surface-3) 25%, #e9eef5 37%, var(--surface-3) 63%);
+    background-size: 400% 100%;
+    animation: cmg-shimmer 1.4s ease infinite;
+}
+
+@keyframes cmg-shimmer {
+    0%   { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+/* =========================================================================
+   MODAIS
+   ========================================================================= */
+.cmg-modal .modal-content {
+    border: none;
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--ink-700);
+    font-size: 13px;
+}
+
+/* Filete dourado institucional no topo */
+.cmg-modal .modal-content::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cmg-gold) 0%, #ffd34d 50%, var(--cmg-gold) 100%);
+    flex-shrink: 0;
+}
+
+.cmg-modal .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+}
+
+.cmg-modal .modal-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink-900);
+    letter-spacing: -.2px;
+    line-height: 1.25;
+}
+
+.cmg-modal__icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    background: var(--cmg-black);
+    color: var(--cmg-gold);
+}
+
+.cmg-modal__subtitle {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-500);
+    letter-spacing: 0;
+}
+
+.cmg-modal .modal-header .close {
+    order: 2;
+    margin: 0 0 0 auto;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface-3);
+    border: none;
+    color: var(--ink-500);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    text-shadow: none;
+    opacity: 1;
+    transition: background .15s, color .15s;
+}
+
+.cmg-modal .modal-header .close:hover { background: var(--line); color: var(--ink-900); }
+.cmg-modal .modal-header .close:focus-visible { outline: none; box-shadow: var(--ring); }
+
+.cmg-modal .modal-body {
+    padding: 24px;
+    background: var(--surface);
+    color: var(--ink-700);
+    font-size: 13px;
+}
+
+.cmg-modal .modal-body::-webkit-scrollbar { width: 6px; }
+.cmg-modal .modal-body::-webkit-scrollbar-track { background: var(--surface-3); }
+.cmg-modal .modal-body::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; }
+.cmg-modal .modal-body::-webkit-scrollbar-thumb:hover { background: var(--ink-400); }
+
+/* Modais com formulário que envolve body + footer (ficha de locação) */
+.cmg-modal .cmg-modal__form {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 120px);
+    min-height: 0;
+}
+
+.cmg-modal .cmg-modal__form .modal-body { overflow-y: auto; max-height: 62vh; }
+.cmg-modal .cmg-modal__body--scroll { overflow-y: auto; max-height: calc(100vh - 230px); }
+
+.cmg-modal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 24px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--line);
+}
+
+.cmg-modal .modal-footer > * { margin: 0; }
+.cmg-modal .modal-footer--between { justify-content: space-between; }
+.cmg-modal .modal-footer__group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Botões ---------- */
+.cmg-modal .cmg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1px;
+    line-height: 1;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    box-shadow: none;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s;
+}
+
+.cmg-modal .cmg-btn:focus,
+.cmg-modal .cmg-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.cmg-modal .cmg-btn:active { transform: translateY(1px); }
+
+.cmg-modal .cmg-btn--primary { background: var(--cmg-black); color: #ffffff; }
+.cmg-modal .cmg-btn--primary i { color: var(--cmg-gold); }
+.cmg-modal .cmg-btn--primary:hover { background: #27272a; color: #ffffff; }
+
+.cmg-modal .cmg-btn--gold { background: var(--cmg-gold); color: var(--cmg-black); }
+.cmg-modal .cmg-btn--gold:hover { background: var(--cmg-gold-hover); color: var(--cmg-black); }
+
+.cmg-modal .cmg-btn--success { background: var(--cmg-green); color: #ffffff; }
+.cmg-modal .cmg-btn--success:hover { background: var(--cmg-green-hover); color: #ffffff; }
+
+.cmg-modal .cmg-btn--danger { background: var(--cmg-red); color: #ffffff; }
+.cmg-modal .cmg-btn--danger:hover { background: var(--cmg-red-hover); color: #ffffff; }
+
+.cmg-modal .cmg-btn--ghost { background: transparent; color: var(--ink-600); border-color: var(--line-strong); }
+.cmg-modal .cmg-btn--ghost:hover { background: var(--surface); color: var(--ink-900); border-color: var(--ink-400); }
+
+.cmg-modal .cmg-btn--icon { width: 36px; height: 36px; padding: 0; background: var(--surface); border-color: var(--line-strong); }
+.cmg-modal .cmg-btn--icon:hover { background: var(--surface-3); }
+.cmg-modal .cmg-btn--icon.is-edit i   { color: var(--cmg-gold-ink); }
+.cmg-modal .cmg-btn--icon.is-delete i { color: var(--cmg-red); }
+
+/* ---------- Seções e campos ---------- */
+.cmg-modal .cmg-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+}
+
+.cmg-modal .cmg-section:last-child { margin-bottom: 0; }
+.cmg-modal .cmg-section--muted { background: var(--surface-2); }
+.cmg-modal .cmg-section--flat  { padding: 0; overflow: hidden; }
+
+.cmg-modal .cmg-section__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.cmg-modal .cmg-section--flat .cmg-section__head {
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--surface-3);
+    border-bottom: 1px solid var(--line);
+}
+
+.cmg-modal .cmg-section__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--ink-600);
+}
+
+.cmg-modal .cmg-section__title i { color: var(--cmg-gold-ink); }
+.cmg-modal .cmg-section > .cmg-section__title { margin-bottom: 14px; }
+
+/* Relato do condutor (modal de sinistro) */
+.cmg-modal #cadRelatoSinistroVeiculo {
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--cmg-red) !important;
+    background: var(--cmg-red-soft);
+    border-left: 3px solid var(--cmg-red);
+    border-radius: 6px;
+}
+
+.cmg-modal .cmg-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--cmg-black);
+    color: var(--cmg-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.cmg-modal .cmg-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-500);
+    background: var(--surface-3);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.cmg-modal .cmg-field { margin-bottom: 14px; }
+.cmg-modal .cmg-field:last-child { margin-bottom: 0; }
+
+.cmg-modal .cmg-field__label,
+.cmg-modal .cmg-field > label {
+    display: block;
+    margin: 0 0 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--ink-500);
+}
+
+.cmg-modal .cmg-field__label i { color: var(--ink-400); margin-right: 4px; }
+
+.cmg-modal .cmg-field__value {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.cmg-modal .cmg-field__value--accent { font-weight: 800; color: var(--cmg-blue); font-variant-numeric: tabular-nums; }
+.cmg-modal .cmg-field__sub { display: block; font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+
+.cmg-modal .cmg-required { color: var(--cmg-red); }
+
+.cmg-modal .cmg-readout {
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink-900);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.cmg-modal .cmg-readout small { font-size: 10px; font-weight: 700; color: var(--ink-500); margin-left: 2px; }
+
+/* Cards de início / término da missão */
+.cmg-modal .cmg-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+
+.cmg-modal .cmg-mission {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    background: var(--surface);
+}
+
+.cmg-modal .cmg-mission--start { border-left-color: var(--cmg-green); }
+.cmg-modal .cmg-mission--end   { border-left-color: var(--cmg-red); }
+.cmg-modal .cmg-mission--start .cmg-section__title i { color: var(--cmg-green); }
+.cmg-modal .cmg-mission--end   .cmg-section__title i { color: var(--cmg-red); }
+
+.cmg-modal .cmg-mission dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; }
+.cmg-modal .cmg-mission dt { font-weight: 600; color: var(--ink-500); }
+.cmg-modal .cmg-mission dd { margin: 0; font-weight: 600; color: var(--ink-900); }
+
+.cmg-modal .cmg-note {
+    background: var(--cmg-gold-soft);
+    border: 1px solid #fde68a;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+}
+
+.cmg-modal .cmg-note .cmg-field__label { color: var(--cmg-gold-ink); }
+.cmg-modal .cmg-note .cmg-field__value { font-weight: 500; color: #5b4300; }
+
+/* ---------- Controles de formulário ---------- */
+.cmg-modal label { color: var(--ink-600); font-weight: 600; font-size: 12px; }
+
+.cmg-modal .form-control,
+.cmg-modal .unique-input {
+    height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-900);
+    background-color: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+.cmg-modal textarea.form-control { height: auto; min-height: 90px; }
+.cmg-modal select.form-control { padding-right: 28px; }
+
+.cmg-modal .form-control:focus,
+.cmg-modal .unique-input:focus {
+    border-color: var(--cmg-gold);
+    box-shadow: var(--ring);
+    background-color: var(--surface);
+    outline: none;
+}
+
+.cmg-modal .form-control:disabled,
+.cmg-modal .form-control[readonly],
+.cmg-modal .unique-input-disabled {
+    background-color: var(--surface-3);
+    border-color: var(--line);
+    color: var(--ink-500);
+    opacity: 1;
+}
+
+.cmg-modal .form-control.is-km { text-align: center; font-weight: 800; font-size: 15px; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+
+.cmg-modal .input-group > .form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.cmg-modal .input-group > .input-group-prepend + .form-control { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+.cmg-modal .input-group-text {
+    background: var(--surface-3);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-500);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+.cmg-modal .input-group-append .input-group-text { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.cmg-modal .input-group-prepend .input-group-text { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+
+/* Rádios / checkbox do Bootstrap */
+.cmg-modal .custom-control-label { font-size: 13px; font-weight: 700; color: var(--ink-700); text-transform: none; letter-spacing: 0; }
+.cmg-modal .custom-control-input:checked ~ .custom-control-label::before { background-color: var(--cmg-black); border-color: var(--cmg-black); }
+.cmg-modal .custom-control-input:focus ~ .custom-control-label::before { box-shadow: var(--ring); }
+
+/* Tabelas simples dentro dos modais */
+.cmg-modal .table { margin-bottom: 0; font-size: 13px; color: var(--ink-700); }
+
+.cmg-modal .table thead th {
+    background: var(--surface-3);
+    color: var(--ink-600);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: 11px 14px;
+    vertical-align: middle;
+}
+
+.cmg-modal .table td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: middle; }
+
+/* Lista de resultados da busca de motorista */
+.cmg-modal .list-group-item { font-size: 13px; border-color: var(--line); }
+
+/* Badges legados vindos do backend */
+.cmg-modal .badge,
+.cmg-dash .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+/* ---------- Combustível (controle segmentado) ---------- */
+.cmg-modal .segmented-control {
+    display: flex;
+    background: var(--surface-3);
+    padding: 4px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 620px;
+    gap: 4px;
+}
+
+.cmg-modal .segment-item { flex: 1; margin: 0; cursor: pointer; }
+.cmg-modal .segment-item input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+
+.cmg-modal .segment-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-500);
+    border-radius: 8px;
+    background: transparent;
+    transition: background .15s, color .15s, box-shadow .15s;
+}
+
+.cmg-modal .segment-item:hover .segment-btn { color: var(--ink-900); }
+.cmg-modal .segment-btn.is-full i { color: var(--cmg-green); }
+.cmg-modal .segment-btn.is-reserve { color: var(--cmg-red); }
+
+.cmg-modal .segment-item input[type="radio"]:checked + .segment-btn {
+    background: var(--cmg-black);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, .12);
+}
+
+.cmg-modal .segment-item input[type="radio"]:checked + .segment-btn i { color: var(--cmg-gold); }
+.cmg-modal .segment-item input[type="radio"]:focus-visible + .segment-btn { box-shadow: var(--ring); }
+
+/* ---------- Checklist de acessórios ---------- */
+.cmg-modal .modern-checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.cmg-modal .check-card { margin: 0; cursor: pointer; position: relative; text-transform: none; letter-spacing: 0; }
+.cmg-modal .check-card input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
+
+.cmg-modal .check-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 10px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color .15s, background .15s, box-shadow .15s, transform .15s;
+}
+
+.cmg-modal .check-card-content .icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface-3);
+    color: var(--ink-500);
+    font-size: 14px;
+    transition: background .15s, color .15s;
+}
+
+.cmg-modal .check-card-content .title { font-size: 12px; font-weight: 600; color: var(--ink-600); }
+
+.cmg-modal .check-card:hover .check-card-content { border-color: var(--line-strong); background: var(--surface-2); transform: translateY(-1px); }
+
+.cmg-modal .check-card input[type="checkbox"]:checked + .check-card-content {
+    background: var(--cmg-gold-soft);
+    border-color: var(--cmg-gold);
+    box-shadow: 0 4px 12px rgba(245, 180, 0, .12);
+}
+
+.cmg-modal .check-card input[type="checkbox"]:checked + .check-card-content .icon { background: var(--cmg-black); color: var(--cmg-gold); }
+.cmg-modal .check-card input[type="checkbox"]:checked + .check-card-content .title { color: var(--ink-900); }
+.cmg-modal .check-card input[type="checkbox"]:focus-visible + .check-card-content { box-shadow: var(--ring); }
+
+/* =========================================================================
+   RESPONSIVO
+   ========================================================================= */
+@media (max-width: 575.98px) {
+    .cmg-header { padding: 16px; }
+    .cmg-header__title { font-size: 18px; }
+    .cmg-header__logo { width: 44px; height: 44px; }
+    .cmg-card__body { padding: 14px; }
+    .cmg-tabs { padding: 0 8px; }
+    .cmg-search { max-width: none; }
+    .cmg-toolbar__help { display: none; }
+
+    .cmg-modal .modal-header,
+    .cmg-modal .modal-body,
+    .cmg-modal .modal-footer { padding-left: 16px; padding-right: 16px; }
+    .cmg-modal .modal-footer .cmg-btn { flex: 1; }
+    .cmg-modal .segmented-control { flex-wrap: wrap; }
+    .cmg-modal .segment-item { flex: 1 1 30%; }
+}
+
+/* =========================================================================
+   ACESSIBILIDADE: menos movimento
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+    .cmg-dash, .cmg-dash *, .cmg-dash *::before, .cmg-dash *::after,
+    .cmg-modal, .cmg-modal *, .cmg-modal *::before, .cmg-modal *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================================================
+   COMPLEMENTOS EXCLUSIVOS DA DIRTRANS
+   ========================================================================= */
+
+/* ---------- Barra de ações da aba O.S ---------- */
+.cmg-dash .cmg-total {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-500);
+}
+
+.cmg-dash .cmg-total strong {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink-900);
+    font-variant-numeric: tabular-nums;
+}
+
+.cmg-dash .cmg-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Botões da página (mesmo desenho dos botões dos modais da despachante) */
+.cmg-dash .cmg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    box-shadow: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+
+.cmg-dash .cmg-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.cmg-dash .cmg-btn--gold { background: var(--cmg-gold); color: var(--cmg-black); }
+.cmg-dash .cmg-btn--gold:hover { background: var(--cmg-gold-hover); }
+.cmg-dash .cmg-btn--ghost { background: var(--surface); color: var(--ink-700); border-color: var(--line-strong); }
+.cmg-dash .cmg-btn--ghost:hover { color: var(--ink-900); border-color: var(--ink-400); }
+
+/* ---------- Tabela de O.S ---------- */
+/* O Stisla fixa 60px de altura em todo th; com duas linhas de cabeçalho fica alto demais */
+.cmg-dash .cmg-table thead th { height: auto !important; }
+.cmg-dash .cmg-table thead tr + tr th { padding-top: 0; }
+.cmg-dash .cmg-table thead th[colspan] { padding-bottom: 6px; }
+
+.cmg-dash .cmg-sign {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.cmg-dash .cmg-sign__name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-500);
+    line-height: 1.3;
+}
+
+.cmg-dash .indicator-read-status {
+    margin-left: 2px;
+    cursor: help;
+    color: var(--cmg-blue);
+    font-size: 10px;
+}
+
+/* Botão de assinatura: mesma forma do cmg-btn-ver, cor pela ação */
+.cmg-dash .cmg-btn-ver--assinar { color: var(--cmg-gold-ink); }
+.cmg-dash .cmg-btn-ver--assinar:hover { background: var(--cmg-gold-soft); border-color: var(--cmg-gold); color: var(--cmg-gold-ink); }
+.cmg-dash .cmg-btn-ver--corrigir { color: var(--cmg-red); }
+.cmg-dash .cmg-btn-ver--corrigir:hover { background: var(--cmg-red-soft); border-color: var(--cmg-red); color: var(--cmg-red); }
+
+/* ---------- Paginação ---------- */
+.cmg-dash .pagination-container-cmg {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.cmg-dash .pagination-info-text {
+    font-size: 13px;
+    color: var(--ink-500);
+    font-variant-numeric: tabular-nums;
+}
+
+.cmg-dash .pagination-info-text span { color: var(--ink-900); font-weight: 700; }
+
+.cmg-dash .pagination-pages-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cmg-dash .pagination-page-item a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink-700);
+    border: 1px solid var(--line-strong);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: border-color .15s, background .15s;
+}
+
+.cmg-dash .pagination-page-item a:hover { border-color: var(--ink-400); background: var(--surface-2); }
+
+.cmg-dash .pagination-page-item.active a {
+    background: var(--cmg-black);
+    border-color: var(--cmg-black);
+    color: var(--cmg-gold);
+}
+
+.cmg-dash .pagination-page-item.disabled a { opacity: .4; pointer-events: none; }
+
+/* ---------- Aba "Situação dos veículos" ---------- */
+.cmg-dash .cmg-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.3fr) minmax(180px, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.cmg-dash .cmg-filters .cmg-search { max-width: none; }
+
+.cmg-dash .cmg-filters select.form-control,
+.cmg-dash .cmg-filters input[type="date"].form-control {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: var(--ink-900);
+    background-color: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+}
+
+.cmg-dash .cmg-filters select.form-control:focus,
+.cmg-dash .cmg-filters input[type="date"].form-control:focus {
+    background-color: var(--surface);
+    border-color: var(--cmg-gold);
+    box-shadow: var(--ring);
+    outline: none;
+}
+
+.cmg-dash .cmg-period {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cmg-dash .cmg-period span { font-size: 12px; color: var(--ink-500); }
+
+/* Item da frota (accordion) */
+.cmg-dash .cmg-fleet {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.cmg-dash .cmg-fleet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color .15s;
+}
+
+.cmg-dash .cmg-fleet__head:hover { background: var(--surface-2); }
+
+.cmg-dash .cmg-fleet__id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.cmg-dash .cmg-fleet__side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.cmg-dash .cmg-fleet__side .fa-chevron-down {
+    font-size: 11px;
+    color: var(--ink-400);
+    transition: transform .2s;
+}
+
+.cmg-dash .cmg-fleet__head[aria-expanded="true"] .fa-chevron-down { transform: rotate(180deg); }
+
+.cmg-dash .cmg-fleet__body {
+    border-top: 1px solid var(--line);
+    background: var(--surface-2);
+    padding: 16px;
+}
+
+.cmg-dash .cmg-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.cmg-dash .cmg-facts dt {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--ink-500);
+    margin-bottom: 4px;
+}
+
+.cmg-dash .cmg-facts dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1.45;
+}
+
+.cmg-dash .cmg-facts dd.is-km {
+    font-weight: 800;
+    color: var(--cmg-blue);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Cards de O.S no celular ---------- */
+.cmg-dash .os-card-item {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.cmg-dash .os-card-bar { width: 4px; flex-shrink: 0; background: var(--line); }
+.cmg-dash .os-card-bar.aguardando { background: var(--cmg-gold); }
+.cmg-dash .os-card-bar.andamento  { background: var(--cmg-blue); }
+.cmg-dash .os-card-bar.realizada  { background: var(--cmg-green); }
+.cmg-dash .os-card-bar.encerrada  { background: var(--ink-400); }
+
+.cmg-dash .os-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.cmg-dash .os-card-body { padding: 4px 14px 10px; }
+
+.cmg-dash .os-card-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--surface-3);
+}
+
+.cmg-dash .os-card-linha:last-child { border-bottom: none; }
+
+.cmg-dash .os-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--ink-500);
+}
+
+.cmg-dash .os-card-valor {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-700);
+    text-align: right;
+    max-width: 62%;
+    line-height: 1.35;
+}
+
+.cmg-dash .os-card-empty {
+    padding: 40px 16px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- Modais legados desta página (botões do Stisla no tom CMG) ---------- */
+.cmg-modal .btn {
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    box-shadow: none !important;
+}
+
+.cmg-modal .btn-primary { background: var(--cmg-black) !important; border-color: var(--cmg-black) !important; color: #ffffff !important; }
+.cmg-modal .btn-primary:hover { background: #27272a !important; border-color: #27272a !important; }
+.cmg-modal .btn-success { background: var(--cmg-green) !important; border-color: var(--cmg-green) !important; }
+.cmg-modal .btn-success:hover { background: var(--cmg-green-hover) !important; border-color: var(--cmg-green-hover) !important; }
+.cmg-modal .btn-danger { background: var(--cmg-red) !important; border-color: var(--cmg-red) !important; }
+.cmg-modal .btn-danger:hover { background: var(--cmg-red-hover) !important; border-color: var(--cmg-red-hover) !important; }
+.cmg-modal .btn-warning { background: var(--cmg-gold) !important; border-color: var(--cmg-gold) !important; color: var(--cmg-black) !important; }
+.cmg-modal .btn-info { background: var(--cmg-blue) !important; border-color: var(--cmg-blue) !important; color: #ffffff !important; }
+.cmg-modal .btn-secondary,
+.cmg-modal .btn-light { background: var(--surface) !important; border: 1px solid var(--line-strong) !important; color: var(--ink-700) !important; }
+
+.cmg-modal .modal-footer.bg-whitesmoke { background: var(--surface-2) !important; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 991.98px) {
+    .cmg-dash .cmg-filters { grid-template-columns: 1fr 1fr; }
+    .cmg-dash .cmg-filters .cmg-period { grid-column: 1 / -1; }
+    .cmg-dash .cmg-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+    .cmg-dash .cmg-toolbar { flex-direction: column; align-items: stretch; }
+    .cmg-dash .cmg-actions .cmg-btn { flex: 1; }
+    .cmg-dash .cmg-filters { grid-template-columns: 1fr; }
+    .cmg-dash .cmg-period { flex-wrap: wrap; }
+    .cmg-dash .cmg-period input { flex: 1 1 130px; }
+    .cmg-dash .cmg-fleet__head { align-items: flex-start; }
+    .cmg-dash .cmg-fleet__date { display: none; }
+    .cmg-dash .cmg-facts { grid-template-columns: 1fr; gap: 12px; }
+    .cmg-dash .pagination-container-cmg { flex-direction: column; }
+}

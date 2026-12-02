@@ -1,4 +1,4 @@
-<div class="modal fade" id="pesquisaVeiculoModal" tabindex="-1" role="dialog" aria-labelledby="pesquisaVeiculoTitle" aria-hidden="true">
+<div class="modal fade cmg-modal" id="pesquisaVeiculoModal" tabindex="-1" role="dialog" aria-labelledby="pesquisaVeiculoTitle" aria-hidden="true">
     <div class="modal-dialog modal-sm" role="document">
         <div class="modal-content">
             <div class="modal-header">

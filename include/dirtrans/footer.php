@@ -86,12 +86,21 @@
     </div>
 </div>
 </div>
-<footer class="main-footer">
-    <div class="footer-left">
-        <a href="#">CMG - CASA MILITAR DO GOVERNADOR</a></a>
+<footer class="main-footer cmg-footer">
+
+    <div class="cmg-footer__left">
+        <img src="assets/img/cmg_brasao.png" alt="Brasão CMG" class="cmg-footer__logo">
+        <div class="cmg-footer__text">
+            <span class="cmg-footer__title">Casa Militar do Governador</span>
+            <span class="cmg-footer__sub">DIRTRANS · Gestão de Transporte</span>
+        </div>
     </div>
-    <div class="footer-right">
+
+    <div class="cmg-footer__right">
+        <span class="cmg-footer__badge"><i class="fas fa-shield-alt"></i> Uso restrito</span>
+        <span class="cmg-footer__copy">&copy; <?= date('Y') ?> CMG</span>
     </div>
+
 </footer>
 </div>
 </div>
